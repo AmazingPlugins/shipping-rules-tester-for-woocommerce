@@ -81,7 +81,14 @@ if [ -n "$WC_VERSION" ]; then
 else
 	docker exec "$WP_CONTAINER" wp plugin install woocommerce --activate --allow-root >/dev/null
 fi
+# WooCommerce leaves an activation redirect behind. Until it is cleared, the next
+# "wp plugin activate" exits 0 without activating anything.
+docker exec "$WP_CONTAINER" wp transient delete _wc_activation_redirect --allow-root >/dev/null 2>&1 || true
 docker exec "$WP_CONTAINER" wp plugin activate ap-shipping-rules-tester-for-woocommerce --allow-root >/dev/null
+if ! docker exec "$WP_CONTAINER" wp plugin is-active ap-shipping-rules-tester-for-woocommerce --allow-root; then
+	echo 'FAIL: the plugin is not active after "wp plugin activate".' >&2
+	exit 1
+fi
 docker exec "$WP_CONTAINER" wp option update woocommerce_custom_orders_table_enabled "$HPOS_MODE" --allow-root >/dev/null
 
 docker exec "$WP_CONTAINER" wp eval-file \
