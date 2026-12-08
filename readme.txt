@@ -1,22 +1,37 @@
 === AP Shipping Rules Tester for WooCommerce ===
 Contributors: amazingplugins
-Tags: woocommerce, shipping, shipping zones, shipping rates
+Tags: woocommerce, shipping, shipping zones, shipping rates, troubleshooting
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.9
+Stable tag: 1.2.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Test WooCommerce shipping zones and methods with a sample destination and package.
+Find which WooCommerce shipping zone a package matches and why a rate is missing, without changing your shipping settings.
 
 == Description ==
 
-Shipping Rules Tester gives store owners and developers a focused way to check which WooCommerce shipping zone and methods match a package.
+A shipping rate is missing, or the wrong zone matches. Shipping Rules Tester shows which WooCommerce shipping zone and local methods match a sample destination and package, without changing your shipping settings.
 
 Enter a destination and run a quick package check, or open the advanced builder for multiple items, shipping classes, dimensions, and saved products. The plugin runs a read-only test and shows the matched zone, calculated local rates, and methods that did not return a rate.
 
 Methods that need live cart data or an external provider are listed as skipped. Test inputs and results are not saved. Installed extensions can affect WooCommerce calculations through their hooks, so confirm results at checkout.
+
+== Common problems it helps find ==
+
+* **The wrong zone matches.** The result names the matched zone and shows its location rules. Change the postcode or state and run the test again to see where one zone ends and the next begins.
+* **A method returns no rate.** Disabled, no-rate, and skipped methods each come with an explanation, so you can tell a configuration problem from a method the test cannot calculate.
+* **Free shipping does not appear.** Try package values just below and above your threshold. Rules that need a coupon or live cart data are marked as skipped.
+* **A product gets a different rate.** Pick a saved product to use its shipping class, weight, dimensions, and tax class, then compare it with another package.
+
+The tester checks local rules only. It does not include coupons, customer roles, subscriptions, live-cart state, or carrier rates. Confirm the result at checkout.
+
+== Do you need this plugin? ==
+
+Maybe not. WooCommerce has a built-in debug mode: go to WooCommerce > Settings > Shipping > Shipping settings, select Enable debug mode, and load the classic Cart page with a shippable product and your test address. WooCommerce shows a notice naming the matched zone. Its documentation says not to rely on that notice in the Cart or Checkout blocks, and to turn debug mode off afterwards because customers can see it.
+
+This plugin is for when you want to compare several destinations or packages without building a cart each time, or when the notice does not appear. The guide at https://amazingplugins.com/blog/how-to-test-woocommerce-shipping-zones-and-rates/ walks through both.
 
 == Features ==
 
@@ -44,6 +59,14 @@ Methods that need live cart data or an external provider are listed as skipped. 
 5. Enter a sample destination and package, then choose **Test shipping rules**.
 
 == Frequently Asked Questions ==
+
+= Why is my shipping rate missing at checkout? =
+
+Start with the matched zone. WooCommerce uses the first zone that matches, so a broad zone above a specific one can take over. Then check that the zone has an enabled method, the method's own conditions, and the product's shipping class. Run the destination and package through the tester to see which zone and methods match. If the rate depends on a coupon, a customer role, or a carrier, test it at checkout.
+
+= How do I see which shipping zone matched? =
+
+Enter the destination and package on WooCommerce > Shipping Rules Tester and choose **Test shipping rules**. The result names the matched zone. WooCommerce's own debug mode can also show the zone on the classic Cart page.
 
 = Does this change my shipping settings? =
 
@@ -93,6 +116,9 @@ Yes. The tester does not read or change order data and does not depend on the or
 2. Matched zone, package summary, and shipping method results.
 
 == Changelog ==
+
+= 1.2.10 =
+* Readme only: clearer description of the problems the tester helps find, a note on WooCommerce's built-in debug mode, and a troubleshooting tag. No code changes.
 
 = 1.2.9 =
 * Tested with WordPress 7.2.

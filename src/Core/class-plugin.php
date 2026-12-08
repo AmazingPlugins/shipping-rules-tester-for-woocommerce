@@ -19,7 +19,7 @@ final class Plugin {
 	/**
 	 * Plugin version.
 	 */
-	const VERSION = '1.2.9';
+	const VERSION = '1.2.10';
 
 	/**
 	 * Singleton instance.
